@@ -113,6 +113,8 @@ p { margin: 0; }
 .logo { font-family: var(--display); font-weight: 900; font-stretch: 112%; font-size: 1.35rem; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
 .logo span { color: var(--orange); }
 .logo sup { font-size: 0.45em; font-weight: 600; }
+.logo-mark { display: flex; align-items: center; flex-shrink: 0; line-height: 0; }
+.logo-mark img { height: clamp(24px, 1.4vw + 18px, 36px); width: auto; }
 .nav { display: flex; align-items: center; gap: 28px; }
 .nav a:not(.btn) { text-decoration: none; font-size: var(--step--1); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .nav a:not(.btn):hover { color: var(--chalk); }
@@ -263,7 +265,7 @@ footer .marker { font-size: 1.2rem; }
 
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Kick Lab home">KICK <span>LAB</span><sup>®</sup></a>
+    <a class="logo-mark" href="/" aria-label="Kick Lab home"><img src="kicklab-logo.png" width="1458" height="217" alt="Kick Lab"></a>
     <nav class="nav" aria-label="Main">
       <a href="#why">Why it works</a>
       <a href="#anatomy">The build</a>
