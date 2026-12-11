@@ -240,6 +240,9 @@ input[type="email"] { flex: 1 1 220px; min-width: 0; font: inherit; color: var(-
 input[type="email"]:focus { border-color: var(--orange); outline: none; }
 .form-msg { font-size: 0.95rem; color: var(--dim); min-height: 1.6em; }
 .form-msg.ok { color: var(--chalk); }
+.form-msg.err { color: var(--orange-hot); }
+.consent { font-size: var(--step--1); color: var(--dim); max-width: 46ch; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .perks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 4px; }
 .perks span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--dim); }
 .perks svg { width: 18px; height: 18px; color: var(--orange); }
@@ -432,6 +435,8 @@ footer .marker { font-size: 1.2rem; }
             <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
             <button class="btn" type="submit">Join the list</button>
           </div>
+          <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="consent">We'll only use your email to tell you about the Baller Box launch. Unsubscribe any time.</p>
           <p class="form-msg" id="form-msg" role="status"></p>
           <div class="perks">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Fast delivery</span>
@@ -498,6 +503,7 @@ footer .marker { font-size: 1.2rem; }
   });
   select(0);
 
+  const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbyQ_zD87LjNM_J-HRIspZwNz2HEZUkzdYeF6S_GcrdsNWLrpp5DxMbmLImes92OtN83sw/exec';
   const form = document.getElementById('waitlist');
   const email = document.getElementById('email');
   const msg = document.getElementById('form-msg');
@@ -509,9 +515,23 @@ footer .marker { font-size: 1.2rem; }
       email.focus();
       return;
     }
-    // Placeholder: connect this form to your email or store provider before launch.
-    msg.className = 'form-msg ok';
-    msg.textContent = 'Preview site: sign-ups are not connected yet.';
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    msg.className = 'form-msg';
+    msg.textContent = 'Adding you to the list…';
+    // Saves the address to the Kick Lab sign-ups Google Sheet.
+    fetch(SIGNUP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: new URLSearchParams({ email: email.value.trim(), company: document.getElementById('company').value })
+    }).then(() => {
+      msg.className = 'form-msg ok';
+      msg.textContent = "You're on the list! We'll email you when orders open.";
+      form.reset();
+    }).catch(() => {
+      msg.className = 'form-msg err';
+      msg.textContent = "That didn't go through. Check your connection and try again.";
+    }).finally(() => { button.disabled = false; });
   });
 })();
 </script>
