@@ -243,7 +243,7 @@ section[id] { scroll-margin-top: 64px; }
 .garden-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
 .garden-top .section-head { margin-bottom: 0; }
 .dims { display: grid; gap: 14px; }
-.dims dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--mesh); border-bottom: 1px solid var(--mesh); }
+.dims dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--mesh); border-bottom: 1px solid var(--mesh); }
 .dims dl > div { padding: 18px clamp(10px, 1.6vw, 22px); display: grid; gap: 2px; border-left: 1px solid var(--mesh); }
 .dims dl > div:first-child { border-left: 0; }
 .dims dd { margin: 0; order: -1; font-family: var(--display); font-weight: 900; font-stretch: 62%; font-size: var(--step-3); line-height: 1; color: var(--orange); font-variant-numeric: tabular-nums; }
@@ -265,6 +265,15 @@ section[id] { scroll-margin-top: 64px; }
 .drills i { font-style: normal; font-size: var(--step--1); color: var(--orange); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 860px) { .play-grid { grid-template-columns: minmax(0, 1fr); } .play-grid > img { max-width: 520px; } }
 
+.inbox { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.inbox h3 { font-size: var(--step-2); font-weight: 900; font-stretch: 62%; text-transform: uppercase; }
+.inbox ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--mesh); border: 2px solid var(--mesh); }
+.inbox li { background: var(--panel); padding: 18px 20px; display: grid; gap: 2px; }
+.inbox li { grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 14px; }
+.inbox li::before { content: ""; width: 12px; height: 12px; background: var(--orange); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+.inbox li span { font-size: 0.98rem; color: var(--chalk); }
+@media (max-width: 760px) { .inbox { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .inbox ul { grid-template-columns: minmax(0, 1fr); } }
 .note { font-size: var(--step--1); color: var(--dim); margin-top: 12px; }
 
 /* Order */
@@ -470,8 +479,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         </div>
         <div class="dims">
           <dl>
-            <div><dt>Width</dt><dd>3.7m</dd></div>
-            <div><dt>Length</dt><dd>3.7m</dd></div>
+            <div><dt>Internal diameter</dt><dd>3.7m</dd></div>
             <div><dt>Height</dt><dd>1.8m</dd></div>
           </dl>
           <p class="note">Approximate prototype dimensions. Additional clearance will be required.</p>
@@ -481,7 +489,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         <img class="fade" src="garden.webp" width="1365" height="768" alt="Baller Box set up on a grass lawn" loading="lazy">
         <figure class="plan">
           <svg viewBox="0 0 440 440" role="img" aria-labelledby="plan-title">
-            <title id="plan-title">Overhead plan of Baller Box: a regular octagon about 3.7 metres across in both directions, with a goal in the middle of the left and right sides</title>
+            <title id="plan-title">Overhead plan of Baller Box: a regular octagon with an internal diameter of about 3.7 metres, with a goal in the middle of the left and right sides</title>
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 9 5 0 9z" fill="#eef1f2"/></marker>
             </defs>
@@ -497,15 +505,11 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
             <line x1="360" y1="170" x2="360" y2="230" stroke="#f2551d" stroke-width="6"/>
             <!-- corner connectors -->
             <g fill="#f2551d"><circle cx="162" cy="60" r="4.5"/><circle cx="278" cy="60" r="4.5"/><circle cx="360" cy="142" r="4.5"/><circle cx="360" cy="258" r="4.5"/><circle cx="278" cy="340" r="4.5"/><circle cx="162" cy="340" r="4.5"/><circle cx="80" cy="258" r="4.5"/><circle cx="80" cy="142" r="4.5"/></g>
-            <!-- width dimension -->
-            <g stroke="#9aa6ad" stroke-width="1" stroke-dasharray="3 4"><line x1="80" y1="262" x2="80" y2="392"/><line x1="360" y1="262" x2="360" y2="392"/><line x1="282" y1="60" x2="434" y2="60"/><line x1="282" y1="340" x2="434" y2="340"/></g>
+            <!-- internal diameter -->
+            <g stroke="#9aa6ad" stroke-width="1" stroke-dasharray="3 4"><line x1="80" y1="262" x2="80" y2="392"/><line x1="360" y1="262" x2="360" y2="392"/></g>
             <line x1="86" y1="384" x2="354" y2="384" stroke="#eef1f2" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
             <rect x="186" y="371" width="68" height="26" fill="#0d1114"/>
             <text x="220" y="390" text-anchor="middle" fill="#f2551d" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="17">3.7 m</text>
-            <!-- length dimension -->
-            <line x1="426" y1="66" x2="426" y2="334" stroke="#eef1f2" stroke-width="1.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-            <rect x="413" y="166" width="26" height="68" fill="#0d1114"/>
-            <text x="432" y="200" text-anchor="middle" fill="#f2551d" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="17" transform="rotate(-90 432 200)">3.7 m</text>
             <!-- labels -->
             <g fill="#9aa6ad" font-family="Archivo, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">
               <text x="44" y="160" text-anchor="middle">GOAL</text>
@@ -515,6 +519,22 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
           </svg>
           <figcaption>Overhead view</figcaption>
         </figure>
+      </div>
+      <div class="inbox">
+        <div>
+          <h3>What's in the Box</h3>
+          <p class="note">Everything you need to build your own football arena. No tools required.</p>
+        </div>
+        <div>
+          <ul>
+            <li><span>Octagonal frame</span></li>
+            <li><span>Surrounding netting</span></li>
+            <li><span>Rebound boards</span></li>
+            <li><span>Two integrated goals</span></li>
+            <li><span>Corner connectors</span></li>
+            <li><span>Assembly instructions</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
