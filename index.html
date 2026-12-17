@@ -265,21 +265,7 @@ section[id] { scroll-margin-top: 64px; }
 .drills i { font-style: normal; font-size: var(--step--1); color: var(--orange); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 860px) { .play-grid { grid-template-columns: minmax(0, 1fr); } .play-grid > img { max-width: 520px; } }
 
-/* Anywhere */
-.anywhere { background: linear-gradient(180deg, var(--ground), var(--panel)); }
-.anywhere-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.anywhere-grid img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; }
-.inbox { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-.inbox h3 { font-size: var(--step-2); font-weight: 900; font-stretch: 62%; text-transform: uppercase; }
-.inbox ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--mesh); border: 2px solid var(--mesh); }
-.inbox li { background: var(--panel); padding: 18px 20px; display: grid; gap: 2px; }
-.inbox li { grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 14px; }
-.inbox li::before { content: ""; width: 12px; height: 12px; background: var(--orange); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.inbox li span { font-size: 0.98rem; color: var(--chalk); }
-.anywhere .section-head p + p { margin-top: -6px; }
 .note { font-size: var(--step--1); color: var(--dim); margin-top: 12px; }
-@media (max-width: 760px) { .anywhere-grid, .inbox { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 420px) { .inbox ul { grid-template-columns: minmax(0, 1fr); } }
 
 /* Order */
 .order-card { background: var(--panel-2); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); padding: clamp(28px, 5vw, 64px); align-items: center; position: relative; overflow: hidden; }
@@ -352,7 +338,6 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       <a href="#why">Why it works</a>
       <a href="#anatomy">The build</a>
       <a href="#play">Ways to play</a>
-      <a href="#anywhere">Portable</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#order" data-cta="short">Get early access</a>
     </nav>
@@ -530,37 +515,6 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
           </svg>
           <figcaption>Overhead view</figcaption>
         </figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="anywhere" class="anywhere">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Compact &amp; portable</p>
-        <h2>Take the game <em>anywhere.</em></h2>
-        <p class="lede">Garden on Saturday. Park on Sunday. Training ground on Tuesday.</p>
-        <p class="lede">Baller Box is designed to be assembled, taken apart and transported, giving you the freedom to play wherever the game takes you.</p>
-      </div>
-      <div class="anywhere-grid">
-        <img class="fade" src="one-v-one.webp" width="1493" height="930" alt="Two players battling one-on-one inside Baller Box" loading="lazy">
-        <img class="fade" src="bag.webp" width="1493" height="720" alt="A player carrying a Kicklab Baller Box bag" loading="lazy">
-      </div>
-      <div class="inbox">
-        <div>
-          <h3>What's in the Box</h3>
-          <p class="note">Everything you need to build your own football arena. No tools required.</p>
-        </div>
-        <div>
-          <ul>
-            <li><span>Octagonal frame</span></li>
-            <li><span>Surrounding netting</span></li>
-            <li><span>Rebound boards</span></li>
-            <li><span>Two integrated goals</span></li>
-            <li><span>Corner connectors</span></li>
-            <li><span>Assembly instructions</span></li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
