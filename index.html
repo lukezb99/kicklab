@@ -550,6 +550,8 @@ footer .marker { font-size: 1.2rem; }
 
   // Preview any state without changing the settings: add #state-preorder, #state-live or #state-soldout to the address.
   const preview = (location.hash.match(/^#state-(prelaunch|preorder|live|soldout)$/) || [])[1];
+  // Switching between preview states on an open page reloads it in the new state.
+  window.addEventListener('hashchange', () => { if (preview || /^#state-/.test(location.hash)) location.reload(); });
   if (preview) {
     cfg.mode = preview === 'soldout' ? 'live' : preview;
     cfg.soldOut = preview === 'soldout';
