@@ -93,6 +93,7 @@ h2 {
   letter-spacing: 0.005em;
 }
 h2 em { font-style: normal; color: var(--orange); }
+p, li, dd { text-wrap: pretty; }
 p { margin: 0; }
 .lede { color: var(--dim); max-width: 58ch; }
 .marker { font-family: var(--marker); color: var(--chalk); transform: rotate(-6deg); display: inline-block; line-height: 1.1; }
@@ -176,7 +177,7 @@ p { margin: 0; }
 
 /* Ticker */
 .ticker { background: var(--orange); color: var(--on-orange); overflow: hidden; white-space: nowrap; }
-.ticker-track { display: inline-flex; gap: 2.5rem; padding-block: 14px; animation: slide 64s linear infinite; font-family: var(--display); font-weight: 900; font-stretch: 62%; font-size: var(--step-1); letter-spacing: 0.08em; text-transform: uppercase; }
+.ticker-track { display: inline-flex; gap: 2.5rem; padding-block: 14px; padding-right: 2.5rem; animation: slide 64s linear infinite; font-family: var(--display); font-weight: 900; font-stretch: 62%; font-size: var(--step-1); letter-spacing: 0.08em; text-transform: uppercase; }
 .ticker-track span::after { content: "◆"; margin-left: 2.5rem; font-size: 0.6em; vertical-align: middle; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
@@ -263,6 +264,11 @@ section[id] { scroll-margin-top: 64px; }
 .drills i { font-style: normal; font-size: var(--step--1); color: var(--orange); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 @media (max-width: 860px) { .play-grid { grid-template-columns: minmax(0, 1fr); } .play-grid > img { max-width: 520px; } }
 
+.away { margin-top: clamp(32px, 5vw, 56px); padding-top: clamp(24px, 3.5vw, 40px); border-top: 1px solid var(--mesh); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(16px, 4vw, 56px); align-items: baseline; }
+.away h3 { font-size: var(--step-2); font-weight: 900; font-stretch: 62%; text-transform: uppercase; }
+.away h3 em { font-style: normal; color: var(--orange); }
+.away + .inbox { margin-top: clamp(24px, 3.5vw, 40px); }
+.away p { color: var(--dim); font-size: var(--step-0); max-width: 52ch; text-wrap: pretty; }
 .inbox { margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .inbox h3 { font-size: var(--step-2); font-weight: 900; font-stretch: 62%; text-transform: uppercase; }
 .inbox ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--mesh); border: 2px solid var(--mesh); }
@@ -270,7 +276,7 @@ section[id] { scroll-margin-top: 64px; }
 .inbox li { grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 14px; }
 .inbox li::before { content: ""; width: 12px; height: 12px; background: var(--orange); clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
 .inbox li span { font-size: 0.98rem; color: var(--chalk); }
-@media (max-width: 760px) { .inbox { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .inbox, .away { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 420px) { .inbox ul { grid-template-columns: minmax(0, 1fr); } }
 .note { font-size: var(--step--1); color: var(--dim); margin-top: 12px; }
 
@@ -357,7 +363,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       <div class="hero-copy">
         <p class="eyebrow">Introducing Baller Box</p>
         <h1>Bring the stadium <span class="box">home.</span></h1>
-        <p class="lede">Your very own football arena. Eight sides, two goals and endless opportunities to play. Sharpen your skills, take on your mates and experience the intensity of cage football in your own back garden.</p>
+        <p class="lede">Your very own football arena. Sharpen your skills, take on your mates and experience the intensity of cage football in your own back garden.</p>
         <div class="hero-actions">
           <a class="btn" href="#order"><span data-cta="long">Get early access</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -372,16 +378,16 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
     </div>
     <div class="wrap">
       <div class="counts" role="list">
-        <div role="listitem"><b>8</b><span>Rebound sides</span></div>
-        <div role="listitem"><b>2</b><span>Built-in goals</span></div>
-        <div role="listitem"><b>1</b><span>Your own arena</span></div>
+        <div role="listitem"><b>8</b><span>Sides</span></div>
+        <div role="listitem"><b>2</b><span>Goals</span></div>
+        <div role="listitem"><b>1</b><span>Winner</span></div>
       </div>
     </div>
   </section>
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>One more game</span><span>Level up</span><span>Football differently</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>One more game</span><span>Level up</span><span>Football differently</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>One more game</span><span>Level up</span><span>Football differently</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>One more game</span><span>Level up</span><span>Football differently</span>
+      <span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>Next goal wins</span><span>Megs count double</span><span>One more game</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>Next goal wins</span><span>Megs count double</span><span>One more game</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>Next goal wins</span><span>Megs count double</span><span>One more game</span><span>First to five</span><span>Winner stays on</span><span>Built for Ballers</span><span>Next goal wins</span><span>Megs count double</span><span>One more game</span>
     </div>
   </div>
 
@@ -390,7 +396,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       <div class="section-head">
         <p class="eyebrow">Why it works</p>
         <h2>Football <em>reimagined.</em></h2>
-        <p class="lede">Eight sides. Two goals. Endless possibilities. The speed, skill and excitement of street football, brought home.</p>
+        <p class="lede">The speed, skill and excitement of street football, brought home.</p>
       </div>
       <div class="why">
         <article>
@@ -401,7 +407,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         <article>
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="24" width="7" height="11"/><rect x="16.5" y="15" width="7" height="20"/><rect x="28" y="6" width="7" height="29"/></svg>
           <h3>Build confidence</h3>
-          <p>Try new tricks, take risks and express yourself. From beating a defender to finding the perfect finish, every game is a chance to improve.</p>
+          <p>Try new tricks, take risks and express yourself. Perfect your favourite moves before taking them onto the pitch.</p>
         </article>
         <article>
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M33 20a13 13 0 1 1-4-9.4"/><path d="M30 4v7h-7"/><circle cx="20" cy="20" r="4"/></svg>
@@ -411,7 +417,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         <article>
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 5h16v9a8 8 0 0 1-16 0z"/><path d="M12 8H6v3a6 6 0 0 0 6 6M28 8h6v3a6 6 0 0 1-6 6M20 22v7M13 35h14l-2-6H15z"/></svg>
           <h3>Built for competition</h3>
-          <p>Go head-to-head with friends and family. First to five, winner stays on or your own rules. There's always time for a rematch.</p>
+          <p>Challenge your mates, take on your siblings or settle the score with Mum or Dad. Bragging rights included.</p>
         </article>
       </div>
     </div>
@@ -435,7 +441,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
           <li data-part="0"><span class="n">1</span><div><h3>Integrated goals</h3><p>Two goals at opposite ends of the arena. Pick your side, take on your opponent and let the game begin.</p></div></li>
           <li data-part="1"><span class="n">2</span><div><h3>Surrounding netting</h3><p>High-sided netting helps contain the ball and keeps the action inside the Box.</p></div></li>
           <li data-part="2"><span class="n">3</span><div><h3>Rebound boards</h3><p>Play a one-two, practise your first touch or find a new angle to beat your opponent. The walls are part of the game.</p></div></li>
-          <li data-part="3"><span class="n">4</span><div><h3>Corner connectors</h3><p>Purpose-designed connectors bring the eight sides together, allowing the arena to be assembled and taken apart. No tools required.</p></div></li>
+          <li data-part="3"><span class="n">4</span><div><h3>Corner connectors</h3><p>Connect the frame, build your arena and get playing. No tools required.</p></div></li>
         </ol>
       </div>
       <div class="details">
@@ -452,17 +458,17 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         <div class="section-head">
           <p class="eyebrow">Unleash your skills</p>
           <h2>Train alone. <em>Battle a mate.</em></h2>
-          <p class="lede">Flying solo? Turn every side into a training partner. Got a challenger? Step inside for a one-on-one showdown.</p>
+          <p class="lede">Perfect your touch, practise your finishing or go head-to-head for bragging rights. All you need is a ball.</p>
         </div>
         <img class="fade" src="strike.webp" width="1116" height="1310" alt="A player strikes the ball inside Baller Box on a wet night under floodlights" loading="lazy">
       </div>
       <ul class="games">
           <li><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>Solo</span><h3>Wall passes</h3><p>Strike, control, repeat. How many passes can you string together?</p></li>
-          <li><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>Solo</span><h3>First touch</h3><p>Fire the ball against the boards and bring the rebound under control.</p></li>
+          <li><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>Solo</span><h3>First touch</h3><p>Fire the ball against the boards and kill the rebound dead.</p></li>
           <li><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>Solo</span><h3>Finishing</h3><p>Play it off the wall, turn and find the bottom corner.</p></li>
           <li class="vs"><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="4.6" cy="5" r="2.2"/><circle cx="11.4" cy="5" r="2.2"/><path d="M1 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4M7.8 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4"/></svg>1v1</span><h3>First to five</h3><p>One goal each. First to five wins.</p></li>
           <li class="vs"><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="4.6" cy="5" r="2.2"/><circle cx="11.4" cy="5" r="2.2"/><path d="M1 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4M7.8 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4"/></svg>1v1</span><h3>Megged</h3><p>Goals count for one. Nutmegs count for two.</p></li>
-          <li class="vs"><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="4.6" cy="5" r="2.2"/><circle cx="11.4" cy="5" r="2.2"/><path d="M1 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4M7.8 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4"/></svg>1v1</span><h3>Winner stays on</h3><p>Gather your mates and see who can hold their place in the Box.</p></li>
+          <li class="vs"><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="4.6" cy="5" r="2.2"/><circle cx="11.4" cy="5" r="2.2"/><path d="M1 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4M7.8 14c.4-2.6 1.8-4 3.6-4s3.2 1.4 3.6 4"/></svg>1v1</span><h3>Winner stays on</h3><p>Score the winner, stay in the Box. Who can put together the longest winning streak?</p></li>
       </ul>
     </div>
   </section>
@@ -485,6 +491,10 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       </div>
       <div class="garden-media">
         <img class="fade" src="garden.webp" width="1672" height="941" alt="Baller Box set up on the lawn of a back garden" loading="lazy">
+      </div>
+      <div class="away">
+        <h3>Home and <em>away.</em></h3>
+        <p>Garden today. Training ground tomorrow. Designed to be assembled, taken apart and transported, Baller Box lets you take the game with you.</p>
       </div>
       <div class="inbox">
         <div>
@@ -510,8 +520,8 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       <div class="order-card oct">
         <div class="order-copy">
           <p class="eyebrow" id="order-eyebrow">Launching soon</p>
-          <h2 id="order-title">Get yours <em>first.</em></h2>
-          <p class="lede" id="order-lede">Be among the first to experience Baller Box. Join our waiting list for launch updates, exclusive early access and introductory pricing.</p>
+          <h2 id="order-title">Be first in <em>the Box.</em></h2>
+          <p class="lede" id="order-lede">Join the Kicklab waiting list for exclusive early access, launch updates and introductory pricing.</p>
           <div class="price" id="order-price-row" hidden><b id="order-price"></b><span id="order-price-note"></span></div>
           <div class="order-meta">
             <p class="stock" id="order-stock" hidden></p>
@@ -536,7 +546,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
             <label for="email">Your email</label>
             <div class="field">
               <input id="email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
-              <button class="btn" type="submit">Join the waiting list</button>
+              <button class="btn" type="submit">Get early access</button>
             </div>
             <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
             <p class="consent">We'll only contact you about Baller Box. Unsubscribe at any time.</p>
@@ -568,7 +578,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         </details>
         <details>
           <summary>Who is Baller Box for?</summary>
-          <p>Football lovers of all abilities. Whether you're learning the basics, developing your skills or looking for some friendly competition, there's a game for you inside the Box.</p>
+          <p>Baller Box is designed for young footballers of all abilities, from those learning the basics to experienced players looking to sharpen their skills between training sessions.</p>
         </details>
         <details>
           <summary>Can I play on my own?</summary>
@@ -580,7 +590,11 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         </details>
         <details>
           <summary>Can I pack it away?</summary>
-          <p>Yes. Baller Box is designed to be taken apart for storage and transport, so you can reclaim your garden whenever you need to.</p>
+          <p>Yes. Baller Box is designed to be taken apart for storage and transport, so you can take the game with you or reclaim your garden when you're finished.</p>
+        </details>
+        <details>
+          <summary>What makes Baller Box different from a rebounder?</summary>
+          <p>Baller Box combines rebound boards, surrounding netting and two integrated goals in one enclosed arena. Practise independently or turn your training session into a competitive one-on-one game.</p>
         </details>
         <details>
           <summary>When will Baller Box be available?</summary>
@@ -594,7 +608,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
 <footer>
   <div class="wrap">
     <a class="logo-mark" href="#top" aria-label="Back to the top"><img src="kicklab-logo.png" width="1458" height="217" alt="Kicklab" loading="lazy"></a>
-    <span class="marker">Football differently.</span>
+    <span class="marker">Play beyond the pitch.</span>
     <nav class="foot-links" aria-label="Contact">
       <a href="mailto:info@kicklab.co.uk">info@kicklab.co.uk</a>
       <a href="https://kicklab.co.uk/">kicklab.co.uk</a>
@@ -648,8 +662,8 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
   const state = soldOut ? 'soldout' : mode;
 
   const COPY = {
-    prelaunch: { short: 'Get early access', long: 'Get early access', eyebrow: 'Launching soon', title: 'Get yours <em>first.</em>',
-      lede: 'Be among the first to experience Baller Box. Join our waiting list for launch updates, exclusive early access and introductory pricing.',
+    prelaunch: { short: 'Get early access', long: 'Get early access', eyebrow: 'Launching soon', title: 'Be first in <em>the Box.</em>',
+      lede: 'Join the Kicklab waiting list for exclusive early access, launch updates and introductory pricing.',
       done: "You're on the list! We'll be in touch as soon as Baller Box is ready to launch." },
     preorder: { short: 'Pre-order', long: 'Pre-order now', eyebrow: 'Pre-orders open', title: 'Pre-order <em>yours.</em>',
       lede: 'Reserve your Baller Box from the first production run and bring the stadium home.',
