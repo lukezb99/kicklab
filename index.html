@@ -247,6 +247,24 @@ input[type="email"]:focus { border-color: var(--orange); outline: none; }
 .perks span { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--dim); }
 .perks svg { width: 18px; height: 18px; color: var(--orange); }
 @media (max-width: 860px) { .order-card { grid-template-columns: minmax(0, 1fr); } }
+.order-actions { display: grid; gap: 24px; min-width: 0; position: relative; z-index: 1; }
+.order-meta { display: grid; gap: 6px; }
+.order-meta p { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+.stock { color: var(--orange); }
+.delivery { color: var(--dim); }
+.price s { color: var(--dim); font-family: var(--display); font-weight: 700; font-stretch: 62%; font-size: var(--step-1); }
+.buy-panel { display: grid; gap: 12px; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.qty { display: inline-flex; border: 2px solid var(--mesh); background: var(--ground); }
+.qty button { width: 46px; background: transparent; border: 0; color: var(--chalk); font-size: 1.3rem; cursor: pointer; }
+.qty button:hover:not([disabled]) { background: var(--panel); }
+.qty button[disabled] { opacity: 0.35; cursor: default; }
+.qty output { width: 40px; display: grid; place-items: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.buy-row .btn { flex: 1 1 200px; justify-content: center; }
+.btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; transform: none; }
+.buy-note { font-size: 0.95rem; color: var(--dim); }
+.waitlist-intro { font-weight: 700; }
+.preview-flag { background: var(--orange); color: var(--on-orange); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.08em; padding: 8px 12px; }
 
 /* FAQ */
 .faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); }
@@ -274,7 +292,7 @@ footer .marker { font-size: 1.2rem; }
       <a href="#anatomy">The build</a>
       <a href="#anywhere">Portable</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="#order">Get yours</a>
+      <a class="btn" href="#order" data-cta="short">Get yours</a>
     </nav>
   </div>
 </header>
@@ -288,7 +306,7 @@ footer .marker { font-size: 1.2rem; }
         <p class="tagline">Bring the stadium home.<br>Built for ballers.</p>
         <p class="lede">Your very own football arena, designed for fast paced action, incredible goals and endless battles. With every rebound bringing the ball back into play, the action never stops.</p>
         <div class="hero-actions">
-          <a class="btn" href="#order">Get yours now
+          <a class="btn" href="#order"><span data-cta="long">Get yours now</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn ghost" href="#anatomy">See the build</a>
@@ -424,26 +442,45 @@ footer .marker { font-size: 1.2rem; }
     <div class="wrap">
       <div class="order-card oct">
         <div class="order-copy">
-          <p class="eyebrow">Launching soon</p>
-          <h2>Get yours <em>first.</em></h2>
-          <p class="lede">Join the list and we'll email you the moment orders open, with launch pricing for early sign-ups.</p>
-          <div class="price"><b>Launch price</b><span>Announced at launch</span></div>
-        </div>
-        <form id="waitlist" novalidate>
-          <label for="email">Your email</label>
-          <div class="field">
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-            <button class="btn" type="submit">Join the list</button>
+          <p class="eyebrow" id="order-eyebrow">Launching soon</p>
+          <h2 id="order-title">Get yours <em>first.</em></h2>
+          <p class="lede" id="order-lede">Join the list and we'll email you the moment orders open, with launch pricing for early sign-ups.</p>
+          <div class="price"><b id="order-price">Launch price</b><span id="order-price-note">Announced at launch</span></div>
+          <div class="order-meta">
+            <p class="stock" id="order-stock" hidden></p>
+            <p class="delivery" id="order-delivery" hidden></p>
           </div>
-          <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
-          <p class="consent">We'll only use your email to tell you about the Baller Box launch. Unsubscribe any time.</p>
-          <p class="form-msg" id="form-msg" role="status"></p>
+        </div>
+        <div class="order-actions">
+          <p class="preview-flag" id="preview-flag" hidden></p>
+          <div class="buy-panel" id="buy-panel" hidden>
+            <div class="buy-row">
+              <div class="qty" role="group" aria-label="Quantity">
+                <button type="button" id="qty-minus" aria-label="Decrease quantity">−</button>
+                <output id="qty-value" aria-live="polite">1</output>
+                <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+              </div>
+              <a class="btn" id="buy-btn" href="#order">Buy now</a>
+            </div>
+            <p class="buy-note" id="buy-note">Secure checkout by Shopify. Pay by card, Apple Pay or Google Pay.</p>
+          </div>
+          <form id="waitlist" novalidate>
+            <p class="waitlist-intro" id="waitlist-intro" hidden></p>
+            <label for="email">Your email</label>
+            <div class="field">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+              <button class="btn" type="submit">Join the list</button>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="consent">We'll only use your email to tell you about the Baller Box launch. Unsubscribe any time.</p>
+            <p class="form-msg" id="form-msg" role="status"></p>
+          </form>
           <div class="perks">
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Fast delivery</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Play anywhere</span>
             <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>Level up</span>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   </section>
@@ -488,6 +525,7 @@ footer .marker { font-size: 1.2rem; }
   </div>
 </footer>
 
+<script src="shop-config.js"></script>
 <script>
 (() => {
   const pins = document.querySelectorAll('.pin');
@@ -504,34 +542,117 @@ footer .marker { font-size: 1.2rem; }
   select(0);
 
   const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbyQ_zD87LjNM_J-HRIspZwNz2HEZUkzdYeF6S_GcrdsNWLrpp5DxMbmLImes92OtN83sw/exec';
-  const form = document.getElementById('waitlist');
-  const email = document.getElementById('email');
-  const msg = document.getElementById('form-msg');
+  const $ = (id) => document.getElementById(id);
+
+  // ---- Purchasing state (settings live in shop-config.js) ----
+  const cfg = Object.assign({ mode: 'prelaunch', soldOut: false, price: null, priceNote: '', shopDomain: '', variantId: '',
+    maxQuantity: 4, preorderShipDate: '', deliveryEstimate: '', stockLeft: null, waitlistDuringPreorder: true }, window.KICKLAB_SHOP || {});
+
+  // Preview any state without changing the settings: add #state-preorder, #state-live or #state-soldout to the address.
+  const preview = (location.hash.match(/^#state-(prelaunch|preorder|live|soldout)$/) || [])[1];
+  if (preview) {
+    cfg.mode = preview === 'soldout' ? 'live' : preview;
+    cfg.soldOut = preview === 'soldout';
+    if (!(cfg.price > 0)) cfg.price = 249;
+    if (preview === 'preorder' && !cfg.preorderShipDate) cfg.preorderShipDate = 'Spring 2027';
+    if (preview === 'live' && !cfg.deliveryEstimate) cfg.deliveryEstimate = 'Dispatched within 2 working days';
+  }
+
+  const checkoutReady = cfg.price > 0 && /^\d+$/.test(String(cfg.variantId)) && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(cfg.shopDomain);
+  let mode = ['prelaunch', 'preorder', 'live'].includes(cfg.mode) ? cfg.mode : 'prelaunch';
+  if (mode !== 'prelaunch' && !checkoutReady && !preview) {
+    console.warn('Kick Lab shop: price, shopDomain or variantId missing in shop-config.js, so the site is staying in pre-launch.');
+    mode = 'prelaunch';
+  }
+  const soldOut = mode !== 'prelaunch' && (cfg.soldOut || cfg.stockLeft === 0);
+  const state = soldOut ? 'soldout' : mode;
+
+  const COPY = {
+    prelaunch: { short: 'Get yours', long: 'Get yours now', eyebrow: 'Launching soon', title: 'Get yours <em>first.</em>',
+      lede: "Join the list and we'll email you the moment orders open, with launch pricing for early sign-ups.", done: "You're on the list! We'll email you when orders open." },
+    preorder: { short: 'Pre-order', long: 'Pre-order now', eyebrow: 'Pre-orders open', title: 'Pre-order <em>yours.</em>',
+      lede: 'Reserve a Baller Box from the first production batch: eight rebound panels, eight kickboards, two built-in goals and the Kick Lab carry bag.',
+      button: 'Pre-order now', intro: 'Not ready to order? Get launch updates by email.', done: "You're on the list! We'll keep you posted on the launch." },
+    live: { short: 'Buy now', long: 'Buy now', eyebrow: 'In stock', title: 'Get yours <em>now.</em>',
+      lede: 'The complete octagon: eight rebound panels, eight kickboards, two built-in goals and the Kick Lab carry bag.', button: 'Buy now' },
+    soldout: { short: 'Sold out', long: 'Get restock alerts', eyebrow: 'Sold out', title: 'Back <em>soon.</em>',
+      lede: "This batch has sold out. Join the list and we'll email you as soon as the next one is ready.",
+      intro: 'Get an email when the next batch is ready.', done: "You're on the list! We'll email you when it's back in stock." }
+  }[state];
+
+  const money = (n) => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+  document.querySelectorAll('[data-cta]').forEach((el) => { el.textContent = COPY[el.dataset.cta]; });
+  $('order-eyebrow').textContent = COPY.eyebrow;
+  $('order-title').innerHTML = COPY.title;
+  $('order-lede').textContent = COPY.lede;
+  if (state !== 'prelaunch') {
+    $('order-price').textContent = money(cfg.price);
+    $('order-price-note').textContent = soldOut ? 'Sold out' : cfg.priceNote;
+  }
+  const show = (el, text) => { el.textContent = text || ''; el.hidden = !text; };
+  show($('order-stock'), state !== 'prelaunch' && !soldOut && cfg.stockLeft > 0 ? `Only ${cfg.stockLeft} left` : '');
+  show($('order-delivery'), state === 'preorder' && cfg.preorderShipDate ? `Estimated dispatch: ${cfg.preorderShipDate}` :
+    state === 'live' && cfg.deliveryEstimate ? cfg.deliveryEstimate : '');
+
+  const buying = state === 'preorder' || state === 'live';
+  $('buy-panel').hidden = !buying;
+  $('waitlist').hidden = state === 'live' || (state === 'preorder' && !cfg.waitlistDuringPreorder);
+  show($('waitlist-intro'), COPY.intro);
+  show($('preview-flag'), preview ? `Preview of the ${preview === 'soldout' ? 'sold-out' : preview} state${checkoutReady ? '' : ': example details, checkout not connected'}` : '');
+
+  if (buying) {
+    const buy = $('buy-btn');
+    const max = Math.max(1, Math.min(cfg.maxQuantity || 1, cfg.stockLeft > 0 ? cfg.stockLeft : Infinity));
+    let qty = 1;
+    buy.textContent = COPY.button;
+    const update = () => {
+      $('qty-value').textContent = qty;
+      $('qty-minus').disabled = qty <= 1;
+      $('qty-plus').disabled = qty >= max;
+      // Shopify cart permalink: goes straight to checkout with this quantity.
+      if (checkoutReady) buy.href = `https://${cfg.shopDomain}/cart/${cfg.variantId}:${qty}`;
+    };
+    $('qty-minus').onclick = () => { qty = Math.max(1, qty - 1); update(); };
+    $('qty-plus').onclick = () => { qty = Math.min(max, qty + 1); update(); };
+    if (!checkoutReady) {
+      buy.setAttribute('aria-disabled', 'true');
+      buy.addEventListener('click', (e) => e.preventDefault());
+    }
+    update();
+  }
+
+  // ---- Email sign-up (saves to the Kick Lab sign-ups Google Sheet) ----
+  const form = $('waitlist');
+  const email = $('email');
+  const msg = $('form-msg');
+  const say = (text, kind) => { msg.className = 'form-msg' + (kind ? ' ' + kind : ''); msg.textContent = text; };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!email.value || !email.checkValidity()) {
-      msg.className = 'form-msg';
-      msg.textContent = 'Enter an email address like name@example.com.';
+      say('Enter an email address like name@example.com.');
       email.focus();
       return;
     }
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
-    msg.className = 'form-msg';
-    msg.textContent = 'Adding you to the list…';
-    // Saves the address to the Kick Lab sign-ups Google Sheet.
+    say('Adding you to the list…');
+    const timeout = new AbortController();
+    const timer = setTimeout(() => timeout.abort(), 20000);
     fetch(SIGNUP_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      body: new URLSearchParams({ email: email.value.trim(), company: document.getElementById('company').value })
-    }).then(() => {
-      msg.className = 'form-msg ok';
-      msg.textContent = "You're on the list! We'll email you when orders open.";
-      form.reset();
+      body: new URLSearchParams({ email: email.value.trim(), company: $('company').value }),
+      signal: timeout.signal
+    }).then((res) => res.json()).then((data) => {
+      // Only confirm once the sheet has replied that it saved the address.
+      if (data && data.ok === true) {
+        say(COPY.done || "You're on the list!", 'ok');
+        form.reset();
+      } else {
+        say("That email address doesn't look right. Check it and try again.", 'err');
+      }
     }).catch(() => {
-      msg.className = 'form-msg err';
-      msg.textContent = "That didn't go through. Check your connection and try again.";
-    }).finally(() => { button.disabled = false; });
+      say("That didn't go through. Check your connection and try again.", 'err');
+    }).finally(() => { clearTimeout(timer); button.disabled = false; });
   });
 })();
 </script>
