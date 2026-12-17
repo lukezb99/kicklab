@@ -120,6 +120,13 @@ p { margin: 0; }
   mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
   mask-composite: intersect;
 }
+/* the cage spans almost the full width of cage-dark.webp: wide side fades above and below it, narrow ones across the band it sits in */
+.fade-cage {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent 33%, #000 39%, #000 87%, transparent 92%);
+  -webkit-mask-composite: source-in, source-over, source-in;
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent 33%, #000 39%, #000 87%, transparent 92%);
+  mask-composite: intersect, add, intersect;
+}
 .fade-soft {
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
@@ -162,7 +169,7 @@ p { margin: 0; }
 .hero .lede { font-size: var(--step-1); line-height: 1.45; color: var(--chalk); opacity: 0.86; max-width: 34ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .hero-media { position: relative; min-width: 0; }
-.hero-media img { width: 100%; aspect-ratio: 1116 / 1410; object-fit: cover; }
+.hero-media img { width: 100%; aspect-ratio: 1122 / 1402; object-fit: cover; }
 .hero-media .marker { position: absolute; right: 8%; top: 9%; font-size: 1.35rem; max-width: 9ch; z-index: 1; }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -198,7 +205,7 @@ section[id] { scroll-margin-top: 64px; }
 .anatomy { background: var(--panel); }
 .anatomy-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .figure { position: relative; max-width: 520px; width: 100%; }
-.figure img { width: 100%; aspect-ratio: 1116 / 1410; object-fit: cover; }
+.figure img { width: 100%; aspect-ratio: 1122 / 1402; object-fit: cover; }
 .pin {
   position: absolute; transform: translate(-50%, -50%);
   width: 34px; height: 34px; display: grid; place-items: center;
@@ -218,7 +225,7 @@ section[id] { scroll-margin-top: 64px; }
 
 .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vw, 56px); }
 .details figure { margin: 0; display: grid; gap: 12px; }
-.details img { width: 100%; aspect-ratio: 306 / 252; object-fit: cover; }
+.details img { width: 100%; aspect-ratio: 900 / 720; object-fit: cover; }
 .details figcaption { font-size: var(--step--1); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; }
 .details figcaption span { display: block; color: var(--dim); font-weight: 500; letter-spacing: 0.1em; margin-top: 2px; }
 @media (max-width: 640px) { .details { grid-template-columns: minmax(0, 1fr); } .details img { aspect-ratio: 16 / 9; } }
@@ -226,7 +233,7 @@ section[id] { scroll-margin-top: 64px; }
 /* Play */
 .play-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: clamp(28px, 4vw, 48px); }
 .play-top .section-head { margin-bottom: 0; }
-.play-top img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 62%; }
+.play-top img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 75%; }
 .games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--mesh); border: 2px solid var(--mesh); }
 .games li { background: var(--ground); padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 10px; align-content: start; min-width: 0; }
 .games li.vs { background: var(--panel); }
@@ -372,7 +379,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         </div>
       </div>
       <div class="hero-media">
-        <img class="fade" src="cage-dark.webp" width="1116" height="1410" alt="Baller Box, an octagonal football arena with netting, rebound boards and a goal on the far side, under stadium haze">
+        <img class="fade fade-cage" src="cage-dark.webp" width="1122" height="1402" alt="Baller Box, an octagonal football arena with netting, rebound boards and a goal at the front, under stadium haze">
         <span class="marker">Built for Ballers.</span>
       </div>
     </div>
@@ -431,11 +438,11 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
       </div>
       <div class="anatomy-grid">
         <div class="figure">
-          <img class="fade" src="cage-dark.webp" width="1116" height="1410" alt="Baller Box seen from the front, showing the surrounding netting, lower rebound boards, orange corner connectors and the front goal">
-          <button class="pin" type="button" data-part="0" style="left:50%;top:83%" aria-label="Integrated goals">1</button>
-          <button class="pin" type="button" data-part="1" style="left:50%;top:52%" aria-label="Surrounding netting">2</button>
-          <button class="pin" type="button" data-part="2" style="left:18%;top:80%" aria-label="Rebound boards">3</button>
-          <button class="pin" type="button" data-part="3" style="left:68%;top:41%" aria-label="Corner connectors">4</button>
+          <img class="fade fade-cage" src="cage-dark.webp" width="1122" height="1402" alt="Baller Box seen from the front, showing the surrounding netting, lower rebound boards, orange corner connectors and the front goal">
+          <button class="pin" type="button" data-part="0" style="left:58%;top:77%" aria-label="Integrated goals">1</button>
+          <button class="pin" type="button" data-part="1" style="left:27%;top:50%" aria-label="Surrounding netting">2</button>
+          <button class="pin" type="button" data-part="2" style="left:11%;top:70%" aria-label="Rebound boards">3</button>
+          <button class="pin" type="button" data-part="3" style="left:40%;top:41%" aria-label="Corner connectors">4</button>
         </div>
         <ol class="parts">
           <li data-part="0"><span class="n">1</span><div><h3>Integrated goals</h3><p>Two goals at opposite ends of the arena. Pick your side, take on your opponent and let the game begin.</p></div></li>
@@ -445,9 +452,9 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
         </ol>
       </div>
       <div class="details">
-        <figure><img class="fade-soft" src="detail-goal.webp" width="306" height="252" alt="Close-up of one of the integrated goals" loading="lazy"><figcaption>Integrated goals<span>Keep the game flowing</span></figcaption></figure>
-        <figure><img class="fade-soft" src="detail-board.webp" width="302" height="252" alt="Close-up of a Baller Box rebound board" loading="lazy"><figcaption>Rebound boards<span>Every angle in play</span></figcaption></figure>
-        <figure><img class="fade-soft" src="detail-joint.webp" width="306" height="252" alt="Close-up of an orange corner connector joining two sides" loading="lazy"><figcaption>Modular design<span>No tools required</span></figcaption></figure>
+        <figure><img class="fade-soft" src="detail-goal.webp" width="900" height="720" alt="Close-up of one of the integrated goals" loading="lazy"><figcaption>Integrated goals<span>Keep the game flowing</span></figcaption></figure>
+        <figure><img class="fade-soft" src="detail-board.webp" width="900" height="720" alt="Close-up of a Baller Box rebound board" loading="lazy"><figcaption>Rebound boards<span>Every angle in play</span></figcaption></figure>
+        <figure><img class="fade-soft" src="detail-joint.webp" width="900" height="720" alt="Close-up of an orange corner connector joining two sides" loading="lazy"><figcaption>Modular design<span>No tools required</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -460,7 +467,7 @@ footer small { flex-basis: 100%; color: var(--dim); font-size: var(--step--1); l
           <h2>Train alone. <em>Battle a mate.</em></h2>
           <p class="lede">Perfect your touch, practise your finishing or go head-to-head for bragging rights. All you need is a ball.</p>
         </div>
-        <img class="fade" src="strike.webp" width="1116" height="1310" alt="A player strikes the ball inside Baller Box on a wet night under floodlights" loading="lazy">
+        <img class="fade" src="strike.webp" width="1122" height="1402" alt="A player strikes the ball inside Baller Box on a wet night under floodlights" loading="lazy">
       </div>
       <ul class="games">
           <li><span class="mode"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/></svg>Solo</span><h3>Wall passes</h3><p>Strike, control, repeat. How many passes can you string together?</p></li>
