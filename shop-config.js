@@ -1,4 +1,4 @@
-// Kick Lab shop settings.
+// Kicklab shop settings.
 // Change these values to switch the whole site between purchasing states.
 // Edit on GitHub: open this file, click the pencil, change a value, then "Commit changes".
 
